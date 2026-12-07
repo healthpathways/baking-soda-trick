@@ -114,17 +114,16 @@ html,body{opacity:1!important;visibility:visible!important}
 			const urlParams = getUrlParams();
 
 			document.querySelectorAll('a.buylink').forEach(link => {
-				if (link.getAttribute('data-fixed') === 'true') return;
-
 				const href = link.getAttribute('href') || "";
-				let newHref = "";
-				if (href.includes('6B') || href.includes('6bottles')) newHref = fixUrl(CHECKOUT_LINKS.bottles6);
-				else if (href.includes('3B') || href.includes('3bottles')) newHref = fixUrl(CHECKOUT_LINKS.bottles3);
-				else if (href.includes('2B') || href.includes('2bottles')) newHref = fixUrl(CHECKOUT_LINKS.bottles2);
-				
-				if (newHref) {
-					link.href = appendParams(newHref, urlParams);
-					link.setAttribute('data-fixed', 'true');
+				const kit = link.getAttribute('data-kit') || "";
+				let baseHref = "";
+
+				if (kit === 'kit6') baseHref = fixUrl(CHECKOUT_LINKS.bottles6);
+				else if (kit === 'kit3') baseHref = fixUrl(CHECKOUT_LINKS.bottles3);
+				else if (kit === 'kit2') baseHref = fixUrl(CHECKOUT_LINKS.bottles2);
+
+				if (baseHref) {
+					link.href = appendParams(baseHref, urlParams);
 				}
 			});
 		}
